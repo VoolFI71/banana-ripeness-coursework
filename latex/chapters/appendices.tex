@@ -1,0 +1,137 @@
+\clearpage\applications
+\renewcommand{\thetable}{А.\arabic{table}}\setcounter{table}{0}
+\noindent\textbf{А. Поклассовые результаты.} P — precision, R — recall; Support — число изображений. Значения рассчитаны по сохранённым матрицам ошибок.
+\subsection*{Цветовой метод}
+\begin{table}[H]\centering\small
+\caption{Цветовой метод: BananaID: тест}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.982 & 0.688 & 0.809 & 80\\
+Полузрелый & 0.698 & 0.652 & 0.674 & 92\\
+Зрелый & 0.512 & 0.955 & 0.667 & 112\\
+Перезрелый & 1.000 & 0.118 & 0.212 & 76\\
+\bottomrule\end{tabularx}\end{table}
+\begin{table}[H]\centering\small
+\caption{Цветовой метод: BananaImageBD}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.550 & 0.698 & 0.615 & 212\\
+Полузрелый & 0.365 & 0.365 & 0.365 & 203\\
+Зрелый & 0.552 & 0.560 & 0.556 & 200\\
+Перезрелый & 0.559 & 0.394 & 0.462 & 203\\
+\bottomrule\end{tabularx}\end{table}
+\begin{table}[H]\centering\small
+\caption{Цветовой метод: Telkom}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.718 & 0.124 & 0.212 & 491\\
+Полузрелый & 0.501 & 0.685 & 0.578 & 606\\
+Зрелый & 0.138 & 0.109 & 0.122 & 294\\
+Перезрелый & 0.631 & 0.958 & 0.761 & 474\\
+\bottomrule\end{tabularx}\end{table}
+\clearpage
+\subsection*{Собственная CNN}
+\begin{table}[H]\centering\small
+\caption{Собственная CNN: BananaID: тест}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.882 & 0.938 & 0.909 & 80\\
+Полузрелый & 0.818 & 0.489 & 0.612 & 92\\
+Зрелый & 0.519 & 0.955 & 0.673 & 112\\
+Перезрелый & 1.000 & 0.184 & 0.311 & 76\\
+\bottomrule\end{tabularx}\end{table}
+\begin{table}[H]\centering\small
+\caption{Собственная CNN: BananaImageBD}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.570 & 0.575 & 0.573 & 212\\
+Полузрелый & 0.252 & 0.158 & 0.194 & 203\\
+Зрелый & 0.515 & 0.860 & 0.644 & 200\\
+Перезрелый & 0.748 & 0.527 & 0.618 & 203\\
+\bottomrule\end{tabularx}\end{table}
+\begin{table}[H]\centering\small
+\caption{Собственная CNN: Telkom}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.934 & 0.116 & 0.207 & 491\\
+Полузрелый & 0.092 & 0.058 & 0.071 & 606\\
+Зрелый & 0.238 & 1.000 & 0.385 & 294\\
+Перезрелый & 1.000 & 0.397 & 0.568 & 474\\
+\bottomrule\end{tabularx}\end{table}
+\clearpage
+\subsection*{ResNet-18}
+\begin{table}[H]\centering\small
+\caption{ResNet-18: BananaID: тест}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.883 & 0.850 & 0.866 & 80\\
+Полузрелый & 0.805 & 0.717 & 0.759 & 92\\
+Зрелый & 0.654 & 0.946 & 0.774 & 112\\
+Перезрелый & 0.974 & 0.500 & 0.661 & 76\\
+\bottomrule\end{tabularx}\end{table}
+\begin{table}[H]\centering\small
+\caption{ResNet-18: BananaImageBD}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.912 & 0.783 & 0.843 & 212\\
+Полузрелый & 0.419 & 0.241 & 0.306 & 203\\
+Зрелый & 0.400 & 0.520 & 0.452 & 200\\
+Перезрелый & 0.622 & 0.793 & 0.697 & 203\\
+\bottomrule\end{tabularx}\end{table}
+\begin{table}[H]\centering\small
+\caption{ResNet-18: Telkom}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+Класс & P & R & F1 & Support\\\midrule
+Незрелый & 0.580 & 0.839 & 0.686 & 491\\
+Полузрелый & 0.631 & 0.251 & 0.359 & 606\\
+Зрелый & 0.459 & 0.891 & 0.606 & 294\\
+Перезрелый & 0.910 & 0.658 & 0.764 & 474\\
+\bottomrule\end{tabularx}\end{table}
+\clearpage\section*{Приложение Б. Протокол обучения и проверки}
+\begin{enumerate}
+\item Проверить исходные ZIP и соответствие меток четырём классам.
+\item Исключить две конфликтующие записи BananaImageBD.
+\item Зафиксировать манифесты BananaID и проверить пересечения групп.
+\item Оценить преобразования признаков только на обучающей части.
+\item Выбрать регуляризацию и эпоху по валидации.
+\item Сохранить модель, порядок меток и параметры подготовки.
+\item Оценить неизменённые модели на основном тесте и внешних источниках.
+\item Сохранить матрицы, поклассовые показатели и ограничения.
+\end{enumerate}
+\subsection*{Пример группировки}
+Имена \texttt{Mas\_\allowbreak{}Half\_\allowbreak{}Ripe\_\allowbreak{}Top\_\allowbreak{}0007.jpg} и \texttt{Mas\_\allowbreak{}Unripe\_\allowbreak{}Left\_\allowbreak{}0007.jpg} относятся к одной первичной группе \texttt{mas\_\allowbreak{}0007}. На заключительном этапе такие группы дополнительно объединяются по связям pHash. Это правило назначения выборок, а не подтверждение идентичности физического плода.
+\subsection*{Контроль корректности расстояния}
+\begin{verbatim}def hamming_distance(left, right):
+    return (left ^ right).bit_count()
+assert hamming_distance(8, 7) == 4
+assert hamming_distance(7, 8) == 4
+assert hamming_distance(15, 15) == 0
+\end{verbatim}
+\clearpage\subsection*{Проверка итогового протокола}
+Проверки охватывают различие XOR и вычитания, симметрию и совпадение кодов. Они не проверяют качество pHash как признака изображения. Для этого требуется отдельный набор подтверждённых повторов и независимых снимков.
+Для заключительного запуска дополнительно сверены списки файлов, назначение компонент и все девять сочетаний метода и оценочного набора. Матрицы заново рассчитаны по CSV прогнозов; accuracy и macro F1 совпали с сохранёнными JSON с допуском 10 в степени минус 12. Сохранение прогноза для каждой записи позволяет проверить сводные показатели независимо от обучающего цикла.
+\begin{table}[H]\centering\small\caption{Контроль завершённого эксперимента}\begin{tabularx}{\textwidth}{Xr}\toprule Проверка & Результат\\\midrule
+Исходных изображений BananaID & 1\,960\\
+Связей-кандидатов внутри сорта & 285\\
+Компонент после объединения & 52\\
+Межвыборочных связей по правилу & 0\\
+Сочетаний с проверенными прогнозами & 9 из 9\\
+Кандидатов внешних наборов для чувствительности & 5 и 5\\
+Корректный файл в приложении & HTTP 200\\
+Нечитаемый файл в приложении & HTTP 400\\\bottomrule\end{tabularx}\end{table}
+Среда заключительного запуска: Python 3.14.7, PyTorch 2.15.0+cpu, NumPy 2.5.4, scikit-learn 1.9.1 и Pillow 12.3.0; вычисления на CPU с четырьмя потоками PyTorch. Seed обучения равен 42, seed разделения компонент — 92. Эти сведения записаны в experiment\_\allowbreak{}environment.json и split\_\allowbreak{}audit.json.
+Файлы visual\_\allowbreak{}review.json, candidate\_\allowbreak{}edges.json и validation\_\allowbreak{}report.json сохраняют решения аудита, автоматические связи и сверку прогнозов. Исходные результаты до аудита архивированы отдельно. Контроль подтверждает соответствие реализации принятому протоколу; он не превращает предположительные идентификаторы в подтверждённые физические образцы.
+\clearpage\section*{Приложение В. Пользовательская инструкция}
+Демонстрация использует локальный сервер и сохранённый классификатор. Перед переносом следует проверить наличие Python, зависимостей и файлов модели. Обучение при запуске интерфейса не выполняется.
+\begin{enumerate}
+\item Открыть каталог программного проекта.
+\item Выполнить \texttt{python app.py -{}-open} или запустить командный файл.
+\item На локальной странице выбрать изображение одного банана.
+\item Нажать кнопку определения зрелости и дождаться категории.
+\item При ошибке чтения выбрать другой файл; при изменении фона или сорта интерпретировать результат осторожно.
+\item Для завершения остановить сервер сочетанием Ctrl+C.
+\end{enumerate}
+\subsection*{Материалы для проверки}
+Сохранённые веса собственной CNN находятся в cnn\_\allowbreak{}weights.pt, классификатор по признакам ResNet — в resnet18\_\allowbreak{}classifier.joblib. Публикуемые ImageNet-веса используются совместно с ним. Числовые результаты основного сравнения хранятся в baseline\_\allowbreak{}metrics.json, cnn\_\allowbreak{}metrics.json и resnet18\_\allowbreak{}metrics.json. Внешняя оценка Telkom — в telkom\_\allowbreak{}metrics.json. Манифесты содержат списки конкретных изображений.
+\subsection*{Пример корректной интерпретации}
+Ответ «зрелый» означает выбранную моделью категорию внешнего вида в принятой системе классов. Он не подтверждает внутреннее состояние, безопасность употребления или соответствие промышленному стандарту. Для фотографии другого объекта программа также может вернуть одну из известных стадий, поскольку отдельная проверка наличия банана не реализована.

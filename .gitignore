@@ -1,0 +1,15 @@
+# XeLaTeX build files; the final PDF is published at repository root.
+latex/*.aux
+latex/*.log
+latex/*.toc
+latex/*.out
+latex/*.lof
+latex/*.lot
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.synctex.gz
+latex/*.xdv
+latex/main.pdf
+latex/build-diagnostics.txt
+*.swp
+.DS_Store

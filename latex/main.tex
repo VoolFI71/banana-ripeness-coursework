@@ -1,0 +1,198 @@
+% !TEX program = xelatex
+
+\documentclass{timcw}
+
+\usepackage{amsmath,booktabs,tabularx,array,float}
+
+\usepackage[hidelinks,unicode]{hyperref}
+
+\usepackage{caption}
+
+\captionsetup{font=small}
+
+\setlength{\parindent}{1.25cm}
+
+\setlength{\emergencystretch}{3em}
+
+\input{metadata.tex}
+
+\begin{document}
+
+\cwtitle
+
+\tableofcontents
+
+\clearpage
+
+\intro
+
+Автоматическое распознавание характеристик плодов по изображениям представляет интерес для сортировки продукции, контроля качества и создания вспомогательных пользовательских приложений. Одним из доступных визуальных признаков зрелости банана является изменение внешнего вида кожуры. На фотографию влияют освещение, фон, сорт и камера. Поэтому задача заключается не только в получении высокой точности на изображениях из одного источника, но и в проверке модели на данных, собранных в других условиях.
+
+
+
+Цель работы — разработать и сравнить подходы компьютерного зрения для классификации степени зрелости бананов по фотографии. Объект исследования — изображения плодов банана. Предмет исследования — методы извлечения признаков и классификации степени зрелости на изображениях.
+
+
+
+Для достижения цели решены следующие задачи: изучены принципы классификации изображений и переноса обучения; выбраны и проверены открытые наборы данных; подготовлено разделение основного набора; реализованы базовый метод по цвету, собственная свёрточная сеть и классификатор на признаках ResNet-18; проведено сравнение на основном тесте и двух дополнительных источниках; создано демонстрационное приложение.
+
+
+
+В работе рассматриваются четыре класса: незрелый, полузрелый, зрелый и перезрелый плод. Метки зрелости приняты из исходных наборов; независимое химическое или физиологическое измерение зрелости не проводилось. Оценка относится к внешним признакам на изображениях.
+
+
+
+\chapter{Теоретические основы}
+\input{chapters/problem.tex}
+
+\input{chapters/color.tex}
+\input{chapters/cnn.tex}
+\section{Метрики}
+
+Accuracy — доля правильных ответов среди всех изображений. Для класса precision — отношение истинно положительных ответов к числу всех ответов, отнесённых моделью к классу; recall — отношение истинно положительных ответов к числу реальных объектов класса. F1 определяется как 2·precision·recall/(precision+recall). Macro F1 — среднее F1 по четырём классам без взвешивания по числу изображений \cite{ref3}.
+
+
+
+Матрица ошибок показывает распределение истинных и предсказанных классов: строка соответствует исходной метке, столбец — прогнозу. Она позволяет выявить, какие стадии модель смешивает чаще всего.
+
+
+
+\chapter{Данные и организация эксперимента}
+
+\section{Основной набор BananaID}
+
+Основой служит открытый набор BananaID версии 1 \cite{ref4}. Использовано 1 960 исходных фотографий размером 384 × 256 пикселей: 408 незрелых, 488 полузрелых, 616 зрелых и 448 перезрелых. Набор содержит изображения пяти сортов; по именам файлов обнаружены группы из четырёх ракурсов.
+
+
+
+Фотографии нескольких ракурсов требуют группового разделения. По сорту и номеру файла сначала сформированы 165 групп, затем похожие группы объединены в 52 компоненты. В обучение вошли 1\,356 изображений, в валидацию — 244, в тест — 360. Правила объединения и проверка пересечений описаны далее; компоненты служат единицами разделения и не приравниваются к подтверждённым физическим плодам.
+
+
+\section{Дополнительные наборы}
+
+BananaImageBD \cite{ref5} содержит 820 исходных снимков четырёх стадий. Выявлены две записи с одинаковыми пикселями и разными метками: Ripe\_6.jpg и Semi\_ripe\_81.jpg. Обе исключены; для оценки осталось 818 изображений. Набор не использовался для обучения или подбора параметров в описанных экспериментах.
+
+
+
+Второй источник — Banana Ripeness Image университета Telkom \cite{ref6}. В нём 1 865 изображений: 491 незрелое, 606 полузрелых, 294 зрелых и 474 перезрелых. Обе части исходного разделения автора использованы как внешняя оценка наших моделей. Авторы набора указывают использование разных сортов для отдельных стадий; следовательно, сорт и класс могут быть связаны. Наличие нескольких снимков одного плода также уменьшает число независимых наблюдений.
+
+
+
+Для всех источников проверены читаемость файлов, соответствие меток и совпадения пикселей. Дополнительно выполнен поиск визуально близких кадров. Обнаруженные связи учтены при разделении BananaID; внешние наборы сохранены для оценки уже выбранных моделей. Подробный протокол позволяет отличать найденное сходство от подтверждённого дубликата.
+
+
+\input{chapters/data_protocol.tex}
+\chapter{Результаты и анализ}
+
+\section{Сравнение моделей}
+
+Таблица и рисунок показывают macro F1 на трёх наборах. Каждый показатель рассчитан для неизменённой модели по всем включённым в соответствующую оценку изображениям.
+
+
+
+\begin{table}[H]\centering\small
+
+\caption{Сравнение методов по macro F1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrr}\toprule
+Метод & BananaID & BananaImageBD & Telkom\\\midrule
+Цвет + логистическая регрессия & 59.0\% & 50.0\% & 41.8\%\\
+CNN с нуля & 62.6\% & 50.7\% & 30.7\%\\
+ResNet-18 + классификатор & 76.5\% & 57.5\% & 60.4\%\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+
+\includegraphics[width=\textwidth]{figures/model_comparison.png}
+
+\caption{Сравнение macro F1}
+
+\end{figure}
+
+После исправления разделения ResNet-18 получила accuracy 77.2\% на BananaID, 58.7\% на BananaImageBD и 61.0\% на Telkom. Сводное сравнение относится к заново обученным моделям на одном фиксированном разделении. Это контролируемый повтор существующего эксперимента, а не новый проспективный тест.
+
+
+\section{Разбор ошибок}
+
+\begin{figure}[H]\centering
+
+\includegraphics[width=0.82\textwidth]{figures/confusion_0.png}
+
+\caption{Матрица ошибок ResNet-18: BananaID. Строки — метки, столбцы — прогнозы.}
+
+\end{figure}
+
+\begin{figure}[H]\centering
+
+\includegraphics[width=0.82\textwidth]{figures/confusion_1.png}
+
+\caption{Матрица ошибок ResNet-18: BananaImageBD. Строки — метки, столбцы — прогнозы.}
+
+\end{figure}
+
+\begin{figure}[H]\centering
+
+\includegraphics[width=0.82\textwidth]{figures/confusion_2.png}
+
+\caption{Матрица ошибок ResNet-18: Telkom. Строки — метки, столбцы — прогнозы.}
+
+\end{figure}
+
+На матрицах видны различия между стадиями, которые скрывает средняя оценка. Подробный разбор ниже сопоставляет ошибки поздних стадий на BananaID и ошибки полузрелого класса на внешних источниках.
+
+
+Порядок классов на всех матрицах одинаков: незрелый, полузрелый, зрелый, перезрелый. Числа отражают количество снимков; поклассовые precision, recall и F1 приведены в приложении А.
+
+
+
+\input{chapters/results_detail.tex}
+\chapter{Программная реализация}
+\section{Демонстрационное приложение}
+
+Локальное приложение принимает фотографию одного банана и возвращает одну из четырёх стадий. Оно использует ResNet-18 и классификатор заключительного запуска с теми же преобразованиями, что в эксперименте. Ниже описаны структура, обработка запроса и выполненные проверки; порядок запуска приведён в приложении В.
+
+
+
+\input{chapters/software.tex}
+\clearpage\conclusion
+
+Сравнены цветовые признаки с логистической регрессией, собственная CNN и фиксированные признаки ResNet-18 с линейным классификатором. Собственная часть разработки включает подготовку манифестов, аудит похожих снимков, реализацию конвейеров, обучение и проверку прогнозов. После просмотра 146 пар и объединения групп по 285 связям все модели обучены заново. ResNet-18 дала наибольший macro F1 на основном тесте и двух внешних источниках: 76,5\%, 57,5\% и 60,4\%. Этот вариант включён в локальное приложение.
+
+
+Обучение CNN с нуля не обеспечило стабильного выигрыша над цветовым методом: на Telkom её macro F1 оказался ниже на 11,1 процентного пункта. Даже у ResNet обнаружены слабые классы: полнота перезрелых на BananaID равна 50,0\%, а полузрелых на Telkom — 25,1\%. Поэтому вывод о преимуществе готовых признаков относится к проверенным конвейерам и одному запуску. Дальнейшее исследование требует новых плодов с подтверждёнными идентификаторами, согласованных критериев разметки и проверки устойчивости результатов при повторном обучении.
+
+
+\clearpage\centeredrefname
+
+\addcontentsline{toc}{chapter}{Список использованных источников}
+
+\begin{thebibliography}{99}
+
+\bibitem{ref1} He K., Zhang X., Ren S., Sun J. Deep Residual Learning for Image Recognition. 2015. \href{https://arxiv.org/abs/1512.03385}{arXiv:1512.03385}. (дата обращения: 01.12.2026).
+
+\bibitem{ref2} PyTorch. \href{https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html}{ResNet-18: документация и предобученные веса}. (дата обращения: 01.12.2026).
+
+\bibitem{ref3} scikit-learn. \href{https://scikit-learn.org/stable/modules/model_evaluation.html}{Metrics and scoring: quantifying the quality of predictions}. (дата обращения: 01.12.2026).
+
+\bibitem{ref4} Mutrofin S., Fatichah C., Yuniarti A., Setiawan E. \href{https://data.mendeley.com/datasets/h6n5srjjyw/1}{BananaID: An image dataset of banana varieties and ripeness stages in Indonesia designed for classification}. Mendeley Data, 2025. Version 1. DOI: 10.17632/h6n5srjjyw.1. (дата обращения: 01.12.2026).
+
+\bibitem{ref5} Ferdaus M. H. et al. \href{https://data.mendeley.com/datasets/ptfscwtnyz/2}{BananaImageBD: A Comprehensive Image Dataset of Common Banana Varieties with Different Ripeness Stages in Bangladesh}. Mendeley Data, 2024. Version 2. DOI: 10.17632/ptfscwtnyz.2. (дата обращения: 01.12.2026).
+
+\bibitem{ref6} Pangestu A. \href{https://dataverse.telkomuniversity.ac.id/dataset.xhtml?persistentId=doi:10.34820/FK2/GJBZ0X}{Banana Ripeness Image}. Telkom University Dataverse, 2023. DOI: 10.34820/FK2/GJBZ0X. (дата обращения: 01.12.2026).
+
+
+\bibitem{adam} Kingma D. P., Ba J. Adam: A Method for Stochastic Optimization. 2014. \href{https://arxiv.org/abs/1412.6980}{arXiv:1412.6980}. (дата обращения: 01.12.2026).
+\bibitem{pitfalls} Lones M. A. How to avoid machine learning pitfalls: a guide for academic researchers. 2024. \href{https://arxiv.org/abs/2108.02497}{arXiv:2108.02497}. (дата обращения: 01.12.2026).
+\bibitem{shift} Ovadia Y. et al. Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift. 2019. \href{https://arxiv.org/abs/1906.02530}{arXiv:1906.02530}. (дата обращения: 01.12.2026).
+\bibitem{crossval} scikit-learn. \href{https://scikit-learn.org/stable/modules/cross_validation.html}{Cross-validation: evaluating estimator performance}. (дата обращения: 01.12.2026).
+\bibitem{logistic} scikit-learn. \href{https://scikit-learn.org/stable/modules/linear_model.html}{Linear Models: Logistic regression}. (дата обращения: 01.12.2026).
+\bibitem{pillow} Pillow. \href{https://pillow.readthedocs.io/en/stable/handbook/concepts.html}{Concepts: Modes. Представление RGB и HSV}. (дата обращения: 01.12.2026).
+\bibitem{scaler} scikit-learn. \href{https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html}{StandardScaler}. (дата обращения: 01.12.2026).
+\bibitem{conv} PyTorch. \href{https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html}{Conv2d. Формула размера выхода свёрточного слоя}. (дата обращения: 01.12.2026).
+\bibitem{loss} PyTorch. \href{https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html}{CrossEntropyLoss. Кросс-энтропия для многоклассовой классификации}. (дата обращения: 01.12.2026).
+\bibitem{phash} pHash. \href{https://www.phash.org/docs/design.html}{Design and Validation: DCT Image Hash}. (дата обращения: 01.12.2026).
+
+\end{thebibliography}
+
+\input{chapters/appendices.tex}
+\end{document}
